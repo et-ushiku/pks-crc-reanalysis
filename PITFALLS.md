@@ -423,6 +423,27 @@ the 57 transcribed cell values was kept - so the median and the count of negativ
 below are our arithmetic over a transcription that no longer exists. Anyone relying on
 them should read the figure themselves. See [CORRECTIONS.md](CORRECTIONS.md) item 17.
 
+> **We tried to get the figure back on 2026-12-02 and could not, by any automated
+> route.** Recording exactly where it is and is not available, so the next person does
+> not repeat the search:
+>
+> | route | outcome |
+> |---|---|
+> | Leiden repository record, `hdl.handle.net/1887/3249076` | redirects to an Ex Libris Primo page that is a JavaScript shell; no file links in the served HTML |
+> | Europe PMC REST, by DOI | PMID 34126062, **no PMCID**; `isOpenAccess: N`, `inPMC: N`, `hasSuppl: N`. The license is recorded as CC BY, but no copy and no supplement are held there |
+> | `gastrojournal.org/article/S0016508521031206/pdf`, the Unpaywall open-access copy | **HTTP 403** |
+> | `ars.els-cdn.com/content/image/1-s2.0-S0016508521031206-mmc1.pdf` and `-mmc1.docx`, the usual Elsevier supplement paths | **HTTP 404** on both |
+> | `doi.org/10.1053/j.gastro.2021.06.009` | redirects to `linkinghub.elsevier.com`, which serves only a "Redirecting" stub |
+>
+> So the article is CC BY and the figure is public, but **no route we can automate
+> reaches it**: the open-access PDF refuses automated clients, and the supplement is in
+> no archive that does. A person with an ordinary browser session can still open the
+> publisher page's "Supplementary materials" section. Until someone does that and the
+> transcription is shipped, the table below stays unverifiable. The attempt above is
+> recorded so that "unverifiable" is a documented state with URLs and status codes
+> rather than a shrug - though the original carelessness was real, and the values
+> should have been kept the first time.
+
 | Pair | Spearman r |
 |---|---|
 | *clb* gene vs *clb* gene | ~0.79 to 0.99 (excluding *clbS*) |

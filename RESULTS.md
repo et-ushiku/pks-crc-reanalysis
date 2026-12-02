@@ -16,6 +16,25 @@ The raw output is appended at the end of this file.
 | **Pooled (Mantel-Haenszel)** | | | | **1.91** | **0.166** |
 
 95% CI 0.76-4.75. Heterogeneity Q = 3.60, **I2 = 17%** (low).
+
+**What this sample size could and could not have found.** With 92 CRC and 75 control
+samples judgeable, split across four strata, and a pooled control-arm carriage of
+8/75 = 10.7%, the Mantel-Haenszel test reaches significance 80% of the time only at a
+true odds ratio of about **3.3**, and 90% of the time at about **3.8**. At a true odds
+ratio of **2.0 - close to the 1.91 estimated here - the power is 31%**:
+
+| true OR | 1.25 | 1.50 | 1.75 | 2.00 | 2.50 | 3.00 | 4.00 | 5.00 |
+|---|---|---|---|---|---|---|---|---|
+| power | 6.1% | 11.3% | 20.0% | **30.6%** | 53.8% | 73.4% | 93.0% | 98.5% |
+
+So **a real doubling of the odds would have been missed about two times in three.**
+This is a design quantity, computed by simulating the four strata at their actual arm
+sizes with the pooled control prevalence and the same estimator the primary analysis
+uses (`code/power.py`, `data/power_curve.tsv`, seed fixed). It is **not** the power at
+the observed effect being offered as an excuse for the P value - that reasoning is
+circular and we are not making it. It is the same information the interval 0.76-4.75
+already carries, stated from the design side, where it is harder to misread. See
+[CLAIMS.md](CLAIMS.md) row 1.
 Smallest cohort P = 0.0571; Bonferroni x4 = **0.228**.
 
 **167 of 397 samples were judgeable.** The 230 excluded are: below 20M reads (cannot

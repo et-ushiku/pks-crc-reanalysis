@@ -65,6 +65,18 @@ are reported as reference only, never as the primary analysis.
   0.929. The conclusion does not depend on the read length: at 84, 94 and 100 bp the
   ratio is 0.924, 0.929, 0.933.
 - Group comparisons of reads and abundance: two-sided Mann-Whitney U.
+- **Minimum detectable effect** (`code/power.py`, `data/power_curve.tsv`). The four
+  strata are simulated at their **actual** arm sizes, with the **pooled** control-arm
+  carriage (8/75 = 10.7%) as the baseline in every stratum - each stratum's own value
+  is not used because DE-CRC's control arm is 0/9, which no odds ratio can move. The
+  true odds ratio is swept over a grid fixed in advance, 20,000 simulations per point,
+  seed fixed, and each simulated set of tables is put through the **same** `meta()`
+  Mantel-Haenszel routine and the same alpha = 0.05 as the primary analysis, imported
+  rather than reimplemented. The 2x2 tables are read from `analyse.py`'s own output,
+  so the script hardcodes none of them. **This is a design quantity.** The power at
+  the observed effect size is deliberately not computed and not used: reading it as a
+  reason the result was not significant is circular, being a restatement of the P
+  value.
 - Carrier confirmation: six complete Enterobacteriaceae genomes in **one combined
   index**, so reads compete and cross-species bleed is removed by MAPQ 20
   (`pipeline/asm_genomes.sh`). Species: *E. coli* IHE3034, *K. pneumoniae* HS11286,

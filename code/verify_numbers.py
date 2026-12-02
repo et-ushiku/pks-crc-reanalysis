@@ -22,6 +22,7 @@
 import io
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -625,6 +626,57 @@ chk("その長さはどちらも 1,287 bp", [1287, 1287],
 chk("間隔は 5,653 bp", 5653, ends[1][0] - ends[0][0])
 chk("これは 30-mer 走査で測った重複と同じ（長さ）", DUP_BP // 2, 1287)
 chk("これは PITFALLS 1 番の開始と同じ", 16066, ends[0][0])
+
+print("\n17. この人数で見つけられた最小の差  RESULTS.md / CLAIMS.md 行 1")
+_pw = io.open(os.path.join(DATA, "power_curve.tsv"), encoding="utf-8").read()
+_hd = _pw.split("\n")[0]
+for _k, _v in (("n_crc", "92"), ("n_control", "75"), ("nsim", "20000"),
+               ("alpha", "0.05")):
+    chk("検出力の計算の %s は %s" % (_k, _v), True,
+        ("%s=%s" % (_k, _v)) in _hd)
+chk("対照側の有病率 0.1067", 0.1067,
+    float(re.search(r"control_prevalence=([\d.]+)", _hd).group(1)), 5e-5)
+curve = dict((float(l.split("\t")[0]), float(l.split("\t")[1]))
+             for l in _pw.split("\n")[2:] if "\t" in l)
+for _or, _p in ((1.25, 0.061), (1.50, 0.113), (1.75, 0.200), (2.00, 0.306),
+                (2.50, 0.538), (3.00, 0.734), (4.00, 0.930), (5.00, 0.985)):
+    chk("真の OR %.2f での検出力 %.1f%%" % (_or, 100 * _p), _p,
+        curve[_or], 0.0006)
+chk("OR 2.0 を丸めると 31%", 31, int(round(100 * curve[2.00])))
+# 80% と 90% に達する OR を、曲線から線形内挿で出す（power.py と同じやり方）
+_g = sorted(curve)
+
+
+def _mde(want):
+    for _i in range(len(_g) - 1):
+        a, b = _g[_i], _g[_i + 1]
+        if curve[a] < want <= curve[b]:
+            return a + (want - curve[a]) / (curve[b] - curve[a]) * (b - a)
+    return None
+
+
+chk("検出力 80% になる OR は約 3.3", 3.3, _mde(0.80), 0.05)
+chk("検出力 90% になる OR は約 3.8", 3.8, _mde(0.90), 0.05)
+chk("OR 2.0 で見逃す確率は 3 回に 2 回に近い", True,
+    0.6 < 1 - curve[2.00] < 0.75)
+
+# このスクリプトが何件検算したか、という数そのものが文書に書いてある。
+# それも古くなる（実際に 147 のまま 3 回古くなり、2026-12-02 に見つかった。
+# 17 番がまさにこの型である）。chk() を通さないのは、通すと自分が数に入るため。
+DOCCOUNT = (("../README.md", r"Recomputes (\d+) of the numbers"),
+            ("../README.ja.md", r"文書に書いた数字 (\d+) 件"),
+            ("README.md", r"Recomputes (\d+) of the numbers"),
+            ("../CORRECTIONS.md", r"recomputes \*\*(\d+) of the numbers"))
+for _f, _pat in DOCCOUNT:
+    _p = os.path.join(HERE, _f)
+    if not os.path.exists(_p):
+        BAD.append(("件数の記載 %s" % _f, "ファイルがある", "無い"))
+        continue
+    _m = re.findall(_pat, io.open(_p, encoding="utf-8").read())
+    if not _m:
+        BAD.append(("件数の記載 %s" % _f, "件数が書いてある", "見つからない"))
+    elif any(int(_x) != NOK[0] for _x in _m):
+        BAD.append(("件数の記載 %s" % _f, NOK[0], "/".join(sorted(set(_m)))))
 
 print("\n%d 件を検算し、%d 件が不一致" % (NOK[0], len(BAD)))
 if BAD:

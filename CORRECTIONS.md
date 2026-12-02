@@ -100,6 +100,13 @@ anyone would actually read.
 stands. But "there was no difference" overstates it, and "fewer carriers in cancer" is
 not supported. At 6-8 positives the direction is not determined.
 
+**How far it overstates it, measured (2026-12-02).** The whole pooled analysis - all
+four cohorts, 92 CRC against 75 controls - reaches significance 80% of the time only
+at a true odds ratio near **3.3**, and has **31% power at an odds ratio of 2.0**. A
+real doubling of the odds would have been missed about two times in three, and this
+single cohort is a quarter of that. "There was no difference" was not a small
+overstatement. `code/power.py`, `data/power_curve.tsv`, RESULTS.md.
+
 ---
 
 ## 5. We looked at a group comparison before the cohort had finished
@@ -993,7 +1000,7 @@ is correct and does not support the claim built on it - found two more:
   too strong.
 
 So the count is eight, and **the fix for the first six did not prevent the seventh and
-eighth.** `verify_numbers.py` grew from 84 checks to 209 over those corrections and
+eighth.** `verify_numbers.py` grew from 84 checks to 262 over those corrections and
 could not have caught either, because in both cases the data and the prose agreed
 perfectly - what disagreed was the prose and what the measurement was capable of
 showing. That is not a thing a number can check.
@@ -1112,9 +1119,9 @@ the numbers in the prose from the shipped data**, so a figure went stale wheneve
 table was regenerated, and a figure computed from an input we do not ship could not be
 caught at all. Items 13, 15, 16 and the five above are all that single gap.
 
-`code/verify_numbers.py` now recomputes **147 of the numbers in these documents
-directly from `data/` and checks each one** (84 when it was written; the amendment to
-item 16 added the rest), with the claimed value written beside the
+`code/verify_numbers.py` now recomputes **262 of the numbers in these documents
+directly from `data/` and checks each one** (84 when it was written; the later
+corrections added the rest), with the claimed value written beside the
 computation and a non-zero exit if any disagrees. It runs with no network and no
 working tree. A stale figure now fails a check instead of waiting to be noticed.
 
