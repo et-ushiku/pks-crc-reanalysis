@@ -31,6 +31,38 @@ and the three things about it we could not resolve from their text.
 
 ---
 
+## Status: finished, 2026-12-02
+
+**The analysis is closed and so is the audit.** Nothing here is work in progress, and
+nothing is abandoned either - the two are easy to confuse in a public repository, so
+this says which.
+
+The analysis is closed because 397 samples cannot answer the question: the design
+needs a true odds ratio near **3.3** for 80% power, and a larger published analysis
+(Piccinno et al. 2025, 3,741 samples) already reports the same direction and the same
+non-significance. No rearrangement of these data will move OR 1.91.
+
+The audit is closed because it converged. Five passes over this project's own prose
+found, in order: an abundance column wrong by **14.93x**, a retracted **denominator**,
+an **attribution** that had to be downgraded, and finally **adjectives and one stale
+cross-reference**. [CORRECTIONS.md](CORRECTIONS.md) item 19 is the last pass and
+explains why it is the last. 275 numbers in these documents are recomputed from
+`data/` on every run, and the script now also checks that figure itself, because it
+had gone stale three times.
+
+**What would change any of this, and none of it is available here:** more samples;
+long reads over the *clbJ*/*clbK* repeat, which would turn its coverage cost from a
+constant into a read-length function (CLAIMS.md row 3); and a browser session able to
+reach Nooij et al.'s Supplementary Figure 1, the one claim in this repository that
+cannot be rechecked from anything shipped with it (PITFALLS.md item 11 records the
+five routes that refused).
+
+**If you read one file, read [PITFALLS.md](PITFALLS.md).** The null result is not the
+contribution; the four failure modes are, and item 19 is the record of what happened
+when we audited that file last instead of first.
+
+---
+
 ## What this adds
 
 The negative result is a second, independent confirmation of something already
@@ -170,6 +202,7 @@ different seeds at the same depth, and **all five calls agree**. See
 | [PITFALLS.md](PITFALLS.md) | The four measurements above, what was already published about each, and a worked example in a published study |
 | [CORRECTIONS.md](CORRECTIONS.md) | Every claim we made and later had to withdraw, and why |
 | [CLAIMS.md](CLAIMS.md) | **What each claim rests on, and what that evidence rules out.** One row per load-bearing claim, graded A-D. The middle column is "what alternative does this exclude", because four of the corrections were a correct number that excluded nothing |
+| `CITATION.cff`, `.zenodo.json` | Citation metadata. GitHub renders the first as a "Cite this repository" button; the second is read by Zenodo if a release is archived there for a DOI |
 | `data/depth_hist.tsv` | Per-sample, per-gene depth histograms - **the reproducible dataset** |
 | `data/per_sample.tsv` | 397 rows: total reads, **reads mapped to the island reference**, breadth, genes called, call, *E. coli* %, *K. pneumoniae* % (**NA where that species was never measured** - see CORRECTIONS.md item 7) |
 | `data/missing_split.tsv` | Uncovered bases split inside/outside the duplication |

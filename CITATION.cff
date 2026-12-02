@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+title: "pks island (colibactin) carriage and colorectal cancer: a reanalysis of 397 public stool metagenomes"
+message: "If you use this work, please cite it. The reusable part is PITFALLS.md, not the null primary result."
+type: dataset
+# The repository is published under a handle rather than a personal name, by
+# the author's choice. Please cite the handle.
+authors:
+  - name: "et-ushiku"
+    alias: "et-ushiku"
+repository-code: "https://github.com/et-ushiku/pks-crc-reanalysis"
+license: "MIT AND CC-BY-4.0"
+date-released: "2026-12-02"
+version: "1.0.0"
+keywords:
+  - metagenomics
+  - colorectal cancer
+  - pks island
+  - colibactin
+  - Escherichia coli
+  - Klebsiella pneumoniae
+  - reproducibility
+  - negative result
+abstract: >-
+  Carriage of the pks island is not significantly associated with colorectal
+  cancer across four public cohorts (397 stool metagenomes, 167 judgeable under
+  pre-specified criteria; Mantel-Haenszel OR 1.91, 95% CI 0.76-4.75,
+  P = 0.1663). The design reaches 80% power only at a true odds ratio near 3.3
+  and has 31% power at an odds ratio of 2.0, so this is not evidence of no
+  effect. The parts with reuse value are four documented failure modes in pks
+  detection from stool metagenomes (PITFALLS.md) - chiefly a 1,287 bp
+  duplication in the AM229678.1 reference that caps coverage breadth near 0.95
+  for breadth-based callers, and 5,685 bp of non-island sequence in the same
+  reference that gives island-free samples a four-figure read count - together
+  with a record of 19 claims this project published and then had to withdraw
+  (CORRECTIONS.md) and a per-claim evidence ledger grading what each claim's
+  measurement actually excludes (CLAIMS.md). 275 numbers in the prose are
+  recomputed from the shipped data by a script that exits non-zero on any
+  disagreement. This is not a diagnostic test and must not be used for
+  clinical decisions.
