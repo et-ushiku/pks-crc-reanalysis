@@ -1,19 +1,32 @@
 cff-version: 1.2.0
 title: "pks island (colibactin) carriage and colorectal cancer: a reanalysis of 397 public stool metagenomes"
 message: "If you use this work, please cite it. The reusable part is PITFALLS.md, not the null primary result."
-type: software
+type: dataset
 # The repository is published under a handle rather than a personal name, by
 # the author's choice. Please cite the handle.
 #
-# type: software, matching .zenodo.json. The object is a repository snapshot
-# containing runnable code, derived data tables and documentation; Zenodo's
-# software type is also what routes the deposit to Software Heritage. Note
-# that if both this file and .zenodo.json are present, Zenodo uses ONLY
+# type: dataset, matching .zenodo.json and matching what was actually
+# deposited: Zenodo record 10.5281/zenodo.24759879 is typed Dataset.
+#
+# It is typed Dataset because of a mistake worth recording. These two files
+# said "dataset" when v1.0.0 was tagged; the type was changed to the software
+# type one commit AFTER the tag, to route the deposit to Software Heritage -
+# and a tag is a frozen tree, so the change could not reach the archive. The
+# edit landed in the repository and not in the thing it was for, which is the
+# failure mode CORRECTIONS.md item 19 describes. Rather than cut a v1.0.1 to
+# flip one metadata field on a repository that is closed, both files now say
+# what the archive says. Dataset is also the better description: the deposit
+# is documentation and derived tables plus the scripts that produce them.
+#
+# Note that if both this file and .zenodo.json are present, Zenodo uses ONLY
 # .zenodo.json for GitHub release archiving and ignores this file - this one
 # is what GitHub reads for its "Cite this repository" button.
 authors:
   - name: "et-ushiku"
     alias: "et-ushiku"
+doi: "10.5281/zenodo.24759878"
+# The concept DOI above resolves to the latest version and is the one to
+# cite. The DOI of this specific version is 10.5281/zenodo.24759879.
 repository-code: "https://github.com/et-ushiku/pks-crc-reanalysis"
 license: "MIT AND CC-BY-4.0"
 date-released: "2026-12-02"

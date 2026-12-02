@@ -260,6 +260,8 @@ All figures in this note are recomputed from the shipped tables by
 the data. No sequencing reads are redistributed; all inputs are public accessions.
 
 - Repository: https://github.com/et-ushiku/pks-crc-reanalysis (v1.0.0)
+- Archived: https://doi.org/10.5281/zenodo.24759878 (all versions; v1.0.0 is
+  10.5281/zenodo.24759879)
 - Reference composition and the repeat: `code/verify_repeat.py`, `data/clb_genes.bed`
 - Breadth and per-gene coverage: `data/depth_hist.tsv`, `data/missing_split.tsv`
 - Island-free background: `data/per_sample.tsv`

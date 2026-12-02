@@ -1,5 +1,7 @@
 # pks island (colibactin) carriage and colorectal cancer: a reanalysis of 397 public stool metagenomes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24759878.svg)](https://doi.org/10.5281/zenodo.24759878)
+
 **Carriage of the *pks* island is not significantly associated with colorectal cancer
 across four public cohorts.** The direction is consistent (more carriers in CRC in
 three of four cohorts) but the confidence interval includes 1.
@@ -32,6 +34,13 @@ and the three things about it we could not resolve from their text.
 ---
 
 ## Status: finished, 2026-12-02
+
+**Archived with a DOI.** Cite
+**[10.5281/zenodo.24759878](https://doi.org/10.5281/zenodo.24759878)**, which resolves
+to the latest version; this version, v1.0.0, is 10.5281/zenodo.24759879. Zenodo holds
+its own copy of the files, so the archive does not depend on this repository or this
+account continuing to exist. The deposit is typed **Dataset**; `CITATION.cff` records
+why, and it is not the type the metadata asked for at the time.
 
 **The analysis is closed and so is the audit.** Nothing here is work in progress, and
 nothing is abandoned either - the two are easy to confuse in a public repository, so
