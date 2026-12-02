@@ -41,9 +41,18 @@ In *E. coli* IHE3034 (GenBank AM229678.1) the same sequence appears twice:
 | A | 16,066-17,352 | *clbK* (14,619-21,084, 6,465 bp) |
 | B | 21,719-23,005 | *clbJ* (21,094-27,595, 6,501 bp) |
 
-That is **1,287 bp at 99.845% identity**. A read from either place aligns equally well
-to both, so bowtie2 assigns MAPQ 0-1 and `samtools depth -Q 20` discards it. The
-positions are therefore uncovered **no matter how deep you sequence**.
+That is **1,287 bp at 99.845% identity**. A read from the interior of either copy
+aligns equally well to both, so bowtie2 assigns MAPQ 0-1 and `samtools depth -Q 20`
+discards it. **Most of the two copies is therefore uncovered at any depth** - but not
+all of it, and this sentence used to say "no matter how deep you sequence" of the
+positions as a whole, which the measurement below contradicts. At >= 10x island depth
+the loss is 1,920-2,140 bp of the 2,574, so **434-654 bp (17-25%) of the repeat does
+get covered**: a read that overlaps an edge of a copy carries unique flanking sequence,
+and at 99.845% identity about two positions per copy differ, so a read spanning one of
+those can be placed too. The loss is also not symmetric - *clbK*'s copy loses 1,251 of
+its 1,287 bp (97%) while *clbJ*'s loses 1,007 (78%) - which a single "ambiguous
+therefore lost" account does not predict. We have not measured which of the two
+mechanisms dominates.
 
 ### This repeat is published; its effect on mapping is what we add
 
@@ -141,10 +150,20 @@ Auvray et al. named and nothing else:
 | ***clbJ*** | 6,501 bp | **0.8450** |
 | the other 16 *clb* genes | - | **0.9982** (mean) |
 
-**19.3% of *clbK* and 15.5% of *clbJ* are unreachable, against 0.2% for everything
+**19.3% of *clbK* and 15.5% of *clbJ* go uncovered, against 0.2% for everything
 else.** This is the cleanest statement of the problem: at sufficient depth the island
 is complete apart from the repeat, and the repeat sits inside those two genes.
 Reproduce it from `data/depth_hist.tsv` and `data/clb_genes.bed`.
+
+**These two figures are properties of the repeat *and of the read length*, and that
+limit was missing here until 2026-12-02.** Every library in this study is short-read,
+84-100 bp, against a 1,287 bp repeat; a read long enough to span a copy and reach
+unique sequence on both sides resolves it outright, so the numbers above are not a
+constant of the reference. This file previously called the loss "unreachable" and
+"permanent", which asserts independence from read length that nothing here tests - we
+have no long-read data and cannot measure the dependence. What is measured is that the
+loss is flat in *depth* (1,920-2,140 bp across samples from 10x to 391x), which is a
+different thing.
 
 The duplication cost is **nearly constant and independent of depth**; everything else
 is depth-limited. Across all 397 samples the highest breadth observed is **0.9607**,
@@ -262,8 +281,15 @@ The product is ~1.9. It was stable across read lengths of 84, 94 and 100 bp.
   calibration error. In one sample R was 764 for *E. coli* and 0.79 for
   *K. pneumoniae*; that conclusion is robust to the offset.
 - Conversely, R near 1 for a species is *consistent with* carriage, not proof of it.
-  In one of our samples *K. pneumoniae* was present at 16.7x with 0.94 genome breadth
-  and was still **not** the carrier - *E. coli* was.
+  In `cancer_ERR1018198` *K. pneumoniae* is present at 16.7x with 0.94 genome breadth
+  while the island sits at 4.7x, so it cannot be in most *Klebsiella* cells. **But that
+  does not make *E. coli* the carrier, and this bullet used to say it did.** The island
+  is at 0.911 of *E. coli*'s depth, 0.283 of *Klebsiella*'s (1 cell in 3.5) and 1.37 of
+  *C. freundii*'s - **three species whose depths all fit**, none excluded. The
+  attribution to *E. coli* rests on it being the only one needing no minority
+  subpopulation, which is parsimony, not exclusion. See
+  [CORRECTIONS.md](CORRECTIONS.md) item 8's 2026-11-28 amendment and
+  [CLAIMS.md](CLAIMS.md) row 8.
 
 ---
 
@@ -331,10 +357,22 @@ by linearity of expectation, computable from depth histograms alone.
 ## Item 1 is a pitfall for breadth-based methods, which includes ours
 
 **Correction to an earlier version of this file**, which said that omitting a MAPQ
-filter "inflates RPKM for *clbJ* and *clbK* specifically". **That is wrong.** BWA-MEM
-reports one primary alignment per read, so a read from the repeat is counted once,
-placed arbitrarily at one of the two copies. The *total* over *clbJ* + *clbK* is
-preserved; what is unreliable is the split between them. Nothing is inflated.
+filter "inflates RPKM for *clbJ* and *clbK* specifically". **That is wrong.** An
+aligner in its default mode reports one primary alignment per read, so a read from the
+repeat is counted once, placed arbitrarily at one of the two copies. Nothing is
+inflated, and what is unreliable is the split between the two genes.
+
+> **This passage was itself stale until 2026-12-02.** It named **BWA-MEM**, which this
+> project has never run - the pipeline is bowtie2 throughout - and it said the total
+> over *clbJ* + *clbK* "is preserved" without having measured either claim.
+> CORRECTIONS item 10 was amended on 2026-11-28 with the measurement, and **the
+> amendment was not propagated to this file**. What the measurement shows
+> (`pipeline/mapq_split.sh`, `data/mapq_split.tsv`, bowtie2, one carrier): 16,442
+> primary alignments against 16,442 distinct read names and zero secondary, so no read
+> is counted twice - the mechanism holds. But unfiltered *clbJ* + *clbK* carry 0.3043
+> reads/bp against 0.3218 for the three repeat-free genes over 4 kb, so the total is
+> preserved **to about 5%, not exactly**, and "preserved" was doing more work than any
+> measurement supported.
 
 The consequence of this is worth stating plainly, because it cuts against us:
 
@@ -342,7 +380,8 @@ The consequence of this is worth stating plainly, because it cuts against us:
   reads are retained and the sum is right, so a mean RPKM across 19 *clb* genes does
   not care that 1,287 bp of it is ambiguous.
 - **A breadth method is affected a lot.** Discarding those reads at MAPQ 20 removes
-  ~19% of *clbK* and ~16% of *clbJ* permanently, which is why breadth stops at ~0.95.
+  ~19% of *clbK* and ~16% of *clbJ* at these read lengths, which is why breadth stops
+  at ~0.95. ("Permanently" is what this said; see the read-length limit under item 1.)
 
 So item 1 is **not** a defect we found in other people's read-counting pipelines. It is
 a property of the reference that anyone calling presence from coverage - us included -
@@ -493,13 +532,25 @@ detected a plausible alternative carrier and preferred *E. coli* anyway, on the
 grounds that *pathogenic* isolates are screened out of healthy donors. *K. pneumoniae*
 is a common gut commensal, and screening for pathogens does not exclude it.
 
-Our [RESULTS.md](RESULTS.md) finds, in 15 positives measured against six complete
-genomes in one competitive index: 3 better explained by *K. pneumoniae* than by
-*E. coli*, **two of those three being controls rather than cases**, one of them
-confirmed by assembly with the island and the *Klebsiella* chromosome on a single
-contig - and 4 of 14 that cannot be assigned to any species at all. We also have a
-sample where *K. pneumoniae* sits at 109x genome depth and is still not the carrier,
-so the inference runs both ways and neither default is safe.
+Our [RESULTS.md](RESULTS.md) finds, in **23 positives examined across two cohorts by
+two methods** - 14 CN-CRC against six complete genomes in one competitive index, 9
+DE-CRC by marker-gene density ratio only: **3 of 23 (13%)** better explained by
+*K. pneumoniae* than by *E. coli*, **two of those three being controls rather than
+cases**, one of them confirmed by assembly with the island and the *Klebsiella*
+chromosome on a single contig - and **4 of 14** in the six-genome subset that cannot be
+assigned to any species at all. (This paragraph said "15 positives" and "3 better
+explained" until 2026-12-02: 15 is the denominator CORRECTIONS item 12 retracted, and
+the correction reached RESULTS.md and both READMEs but not this file.)
+
+We also have `cancer_ERR1018282`, where *K. pneumoniae* sits at **109x** genome depth
+while the island sits at 3.0x, so the island cannot be in most *Klebsiella* cells.
+**That is not the same as *Klebsiella* not being the carrier, and this paragraph used
+to say it was.** 1 *Klebsiella* cell in 37 is an ordinary frequency for a mobile
+element; an assembly of that sample could not settle it either, because at island depth
+3x there is no junction to read. The inference runs both ways in the sense that
+abundance is the wrong quantity in either direction - not in the sense that we know who
+carries it. See [CORRECTIONS.md](CORRECTIONS.md) item 8 and [CLAIMS.md](CLAIMS.md)
+row 8.
 
 We are not claiming they got their samples wrong; we have not seen their data and
 their cohort is FMT donors and *C. difficile* patients, not ours. We are claiming the

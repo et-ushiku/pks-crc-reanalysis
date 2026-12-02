@@ -175,7 +175,7 @@ different seeds at the same depth, and **all five calls agree**. See
 | `data/missing_split.tsv` | Uncovered bases split inside/outside the duplication |
 | `data/clb_genes.bed` | The 18 gene intervals on AM229678.1 |
 | `code/analyse.py` | Reproduces the primary result from `data/` alone |
-| `code/verify_numbers.py` | Recomputes 262 of the numbers written in these documents from `data/` and exits non-zero if any disagrees |
+| `code/verify_numbers.py` | Recomputes 275 of the numbers written in these documents from `data/` and exits non-zero if any disagrees |
 | `code/verify_claims_ledger.py` | Checks the mechanical parts of CLAIMS.md: that every row's "what it excludes" column is filled, every grade is A-D, and every cited file and CORRECTIONS item exists. It cannot check whether a row is honest |
 | `code/verify_marker_scaling.py` | Measures the one assumption behind the abundance columns against an independent index that does not use marker length |
 | `data/kleborate/island_tiling.tsv` | The island contigs laid out on the island reference, with the overlap at each junction |

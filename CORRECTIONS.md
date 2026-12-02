@@ -1000,7 +1000,7 @@ is correct and does not support the claim built on it - found two more:
   too strong.
 
 So the count is eight, and **the fix for the first six did not prevent the seventh and
-eighth.** `verify_numbers.py` grew from 84 checks to 262 over those corrections and
+eighth.** `verify_numbers.py` grew from 84 checks to 275 over those corrections and
 could not have caught either, because in both cases the data and the prose agreed
 perfectly - what disagreed was the prose and what the measurement was capable of
 showing. That is not a thing a number can check.
@@ -1119,7 +1119,7 @@ the numbers in the prose from the shipped data**, so a figure went stale wheneve
 table was regenerated, and a figure computed from an input we do not ship could not be
 caught at all. Items 13, 15, 16 and the five above are all that single gap.
 
-`code/verify_numbers.py` now recomputes **262 of the numbers in these documents
+`code/verify_numbers.py` now recomputes **275 of the numbers in these documents
 directly from `data/` and checks each one** (84 when it was written; the later
 corrections added the rest), with the claimed value written beside the
 computation and a non-zero exit if any disagrees. It runs with no network and no
@@ -1216,6 +1216,55 @@ is now [PITFALLS.md](PITFALLS.md), in the note under the reference composition.
 **How it surfaced.** While adding a check for the new island-ratio table, the island's
 `target_bp` in `data/carrier_six_genomes.tsv` read 49,431 where the constant in
 `code/verify_extra.py` read 49,455. Two numbers for one object, 24 apart.
+
+---
+
+## 19. The file we were most proud of was the one we never audited
+
+The audit that produced items 8, 10 and 18 looked at this file. On 2026-12-02 we ran
+the same audit over **PITFALLS.md and METHODS.md**, which [CLAIMS.md](CLAIMS.md) did
+not cover. It found **six** things, **all of them in PITFALLS.md**, and three of them
+were corrections that had been applied to this file, to RESULTS.md and to both READMEs
+and **not to the sibling file**.
+
+| # | What PITFALLS.md still said | What is true |
+|---|---|---|
+| 1 | "**BWA-MEM** reports one primary alignment per read" and the *clbJ*+*clbK* total "is preserved" | We have never run BWA-MEM; the pipeline is bowtie2. Measured, the total is preserved **to about 5%** (0.3043 vs 0.3218 reads/bp), not exactly. Item 10 was amended on 2026-11-28 and the amendment did not reach this section |
+| 2 | "in **15** positives measured against six complete genomes ... 3 better explained by *K. pneumoniae*" | **15 is the denominator item 12 retracted.** 23 positives were examined by two methods; it is **3 of 23 = 13%**, with 4 of 14 unassignable in the six-genome subset |
+| 3 | In `cancer_ERR1018198`, *Klebsiella* "was still **not** the carrier - *E. coli* was" | **Three species' depths fit**: *E. coli* 0.911, *Klebsiella* 0.283 (1 cell in 3.5), *C. freundii* 1.37. None excluded. Item 8's amendment said so and this bullet kept the old verdict |
+| 4 | "a sample where *K. pneumoniae* sits at 109x and is still not the carrier" | `cancer_ERR1018282`, which item 8's amendment downgraded to parsimony and which the assembly could not settle |
+| 5 | The repeat's positions are uncovered "**no matter how deep you sequence**" | At >= 10x, **434-654 bp of the 2,574 is covered** (17-25%). The same item said the loss was smaller in practice, ninety lines further down. The loss is also asymmetric - *clbK*'s copy loses 97% of itself, *clbJ*'s 78% |
+| 6 | 19.3% of *clbK* and 15.5% of *clbJ* are "**unreachable**" / lost "**permanently**" | Those are measurements at **84-100 bp reads** against a 1,287 bp repeat. A read spanning a copy resolves it. We have no long-read data, so the dependence is untested; what is measured is that the loss is flat in **depth**, which is a different claim |
+
+**Numbers 5 and 6 are the eight-times-repeated failure mode again** - a correct
+measurement with a word attached that it does not support. Numbers 1 to 4 are a mode
+this file had not named: **an amendment landing in some of the places that carry the
+claim and not the rest.** `code/verify_numbers.py` cannot catch either. For 1-4 the
+prose and the data never disagreed, because the stale sentences cite no number that any
+shipped table contradicts; for 5 and 6 the numbers are right and it is the adjective
+that is wrong.
+
+**Why it was this file.** PITFALLS.md is the part of this project with any reuse value
+- the primary result is null and underpowered (RESULTS.md gives the 80% power point at
+OR 3.3), so what is left is the methods record. It is also the file that gets quoted
+rather than recomputed, which is exactly why nothing recomputed it. CLAIMS.md graded 16
+claims drawn from RESULTS.md and this file, and **not one of them was a pitfall**. The
+ledger now has rows P1, P1b, P2, P3 and P4, and one of the new rows is a **C**:
+
+> **P1b.** We offered Kleborate's omission of *clbJ* and *clbK* as "further evidence
+> that the problem is known", in a paragraph that also says "we do not know the
+> scheme's stated reason for omitting them and are not claiming one". Both halves
+> cannot stand. If the reason is unknown, the omission is equally consistent with any
+> other design choice and excludes nothing. It is a coincidence worth recording, and we
+> had written it up as corroboration.
+
+**This is where the audit stops.** Six findings, none of which moves a result: the
+primary analysis is unchanged at 167 judgeable, MH OR 1.91, 95% CI 0.76-4.75,
+P = 0.1663. The severity of what each pass turns up has fallen from a column wrong by
+14.93x (item 17), through a retracted denominator (item 12) and a downgraded
+attribution (item 8), to adjectives and a stale cross-reference. That is what
+convergence looks like, and it is also the signal to stop. What this project still
+lacks is not another pass over its own prose - it is a reader.
 
 ---
 

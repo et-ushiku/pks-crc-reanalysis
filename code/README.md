@@ -11,7 +11,7 @@ Python 3, standard library only. No arguments needed unless shown.
 | `verify_rarefy.py` | Checks the analytic rarefying formula against actual subsampling, and that the disagreement is smaller than the seed-to-seed spread |
 | `power.py` | `data/power_curve.tsv` - the smallest difference this sample size could have found, by simulating the four strata at their actual arm sizes through the same Mantel-Haenszel routine the primary analysis uses. A design quantity; the power at the observed effect is deliberately not computed |
 | `verify_claims_ledger.py` | Checks the mechanical parts of CLAIMS.md: that every row's "what it excludes" column is filled, every grade is A-D, and every cited file and CORRECTIONS item resolves. It cannot check whether a row is honest |
-| `verify_numbers.py` | Recomputes 262 of the numbers written in the prose - breadth ceiling, duplication cost, background, carrier ratios, the DE-CRC depth confound, the *K. pneumoniae* abundance column, both sensitivity tables and the island contig tiling - and exits non-zero if any disagrees |
+| `verify_numbers.py` | Recomputes 275 of the numbers written in the prose - breadth ceiling, duplication cost, background, carrier ratios, the DE-CRC depth confound, the *K. pneumoniae* abundance column, both sensitivity tables and the island contig tiling - and exits non-zero if any disagrees |
 | `verify_marker_scaling.py` | Tests the one assumption behind the abundance columns - that marker reads scale with marker length - against the six-genome index, which does not involve marker length. Asserts the interval contains 1 and excludes the unscaled alternative |
 
 ```

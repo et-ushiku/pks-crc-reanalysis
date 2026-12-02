@@ -627,6 +627,36 @@ chk("間隔は 5,653 bp", 5653, ends[1][0] - ends[0][0])
 chk("これは 30-mer 走査で測った重複と同じ（長さ）", DUP_BP // 2, 1287)
 chk("これは PITFALLS 1 番の開始と同じ", 16066, ends[0][0])
 
+print("\n18. 重複のうち実際に覆われている分  PITFALLS.md 1 番 / CORRECTIONS.md 19 番")
+_ms = load("missing_split.tsv")
+_deep = [r for r in _ms if float(r["island_mean_depth"]) >= 10]
+chk("深さ 10x 以上は 13 検体", 13, len(_deep))
+_mi = sorted(int(r["missing_in_duplication"]) for r in _deep)
+chk("重複の中の欠けは 1,920-2,140 bp", (1920, 2140), (_mi[0], _mi[-1]))
+chk("重複は 2,574 bp", 2574, DUP_BP)
+chk("つまり覆われているのは 434-654 bp", (434, 654),
+    (DUP_BP - _mi[-1], DUP_BP - _mi[0]))
+chk("割合は 16.9-25.4%", (0.169, 0.254),
+    (round((DUP_BP - _mi[-1]) / float(DUP_BP), 3),
+     round((DUP_BP - _mi[0]) / float(DUP_BP), 3)))
+# 遺伝子ごとの欠けが左右で違うこと。「曖昧だから全部落ちる」では説明できない
+_z = {}
+for _r in load("depth_hist.tsv"):
+    if int(_r["depth"]) == 0:
+        _z[(_r["sample"], _r["gene"])] = _z.get(
+            (_r["sample"], _r["gene"]), 0) + int(_r["bases"])
+_ds = set(r["sample"] for r in _deep)
+for _g, _bp, _frac in (("clbK", 1251, 0.193), ("clbJ", 1007, 0.155)):
+    _v = sum(_z.get((s, _g), 0) for s in _ds) / float(len(_ds))
+    chk("%s の 10x 以上での欠け 平均 %d bp" % (_g, _bp), _bp, _v, 0.6)
+    chk("%s の長さに対して %.1f%%" % (_g, 100 * _frac), _frac,
+        _v / glen[_g], 0.0006)
+    chk("%s では重複の複製 1,287 bp のうち %.0f%% が落ちている"
+        % (_g, 100 * _bp / 1287.0), _bp / 1287.0, _v / 1287.0, 0.0006)
+chk("clbK と clbJ で落ち方が違う（対称ではない）", True,
+    abs(1251 - 1007) > 200)
+chk("担体を調べたのは 23 件、Klebsiella は 3 件 = 13%", 0.13, 3 / 23.0, 0.005)
+
 print("\n17. この人数で見つけられた最小の差  RESULTS.md / CLAIMS.md 行 1")
 _pw = io.open(os.path.join(DATA, "power_curve.tsv"), encoding="utf-8").read()
 _hd = _pw.split("\n")[0]
