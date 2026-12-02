@@ -129,6 +129,17 @@ and the figures CORRECTIONS item 9 corrected the interval to - reproduced withou
 single base of difference by a method that shares no input with the scan.
 `data/assembly_282_island.tsv`.
 
+**And a fourth time, in a different reference record.** Some pipelines excise the island
+from the IHE3034 chromosome assembly **NC_017628.1** rather than using AM229678.1. A
+30-mer scan of such a reference (`NC_017628.1:2188827-2249594`, island
+2,193,827-2,244,594, 5 kb flanks) finds the same repeat at **2,207,873-2,209,159** and
+**2,213,526-2,214,812** in NC_017628.1 coordinates: **1,287 bp, exactly 2 mismatches,
+spacing 5,653 bp**, both copies inside the island interval. The 30-mer statistics match
+to the number - 1,206 repeated sequences, 1,198 at that spacing. The constant offset
+between the two coordinate frames is 2,191,807. See [NOTE.md](NOTE.md) section 1.2b;
+this one is measured from an external sequence and so is not recomputable from the data
+shipped here.
+
 We do not claim their figure is wrong. They worked from their own hybrid assemblies
 and may have measured in a different strain or under a different definition of
 "homologous". We report what is measurable in the reference everyone maps to. Anyone

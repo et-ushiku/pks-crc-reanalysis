@@ -73,6 +73,42 @@ reference at **16,066–17,352** and again at **21,719–23,005**, a spacing of 
 the scan's figures reproduced without a single base of difference by a method that uses
 no reference coordinates to find them.
 
+### 1.2b Finding it in your own reference, whichever record you built it from
+
+AM229678.1 is not the only reference in use. A pipeline may instead excise the island
+from the IHE3034 **chromosome** assembly, **NC_017628.1**, which gives different
+coordinates for the same sequence. The repeat is a property of the sequence, so it is
+present either way, and it is worth locating in whatever record you actually map to.
+
+A 30-mer scan finds it in about a second and needs no alignment tool: index every
+30-mer of the reference, keep those occurring more than once, and histogram the spacings
+between successive occurrences. The repeat appears as a single dominant spacing. On a
+reference built as `NC_017628.1:2188827-2249594` with the island at 2,193,827-2,244,594
+and 5 kb flanks, we get:
+
+| | in that file (1-based) | in NC_017628.1 |
+|---|---|---|
+| copy A | 19,047-20,333 | 2,207,873-2,209,159 |
+| copy B | 24,700-25,986 | 2,213,526-2,214,812 |
+
+**1,287 bp, exactly 2 mismatched positions (99.845%), spacing 5,653 bp** - the same
+figures as against AM229678.1, and both copies fall **inside** the island interval, not
+in the flanks. The 30-mer statistics are identical too: 1,206 sequences occurring more
+than once, 1,198 of them at spacing 5,653, the rest being the 8 bp-period VNTR in the
+*clbB*-*clbR* intergenic region.
+
+The "about two positions per copy differ" figure used in §1.3 is therefore exact: **two**.
+
+**This measurement is not recomputable from the data shipped with this repository**,
+because it needs an external sequence we do not redistribute. The arithmetic that links
+the two coordinate frames is: the offset from AM229678.1 to NC_017628.1 is a constant
+2,191,807, and the length 1,287 and spacing 5,653 are identical in both frames, which
+`code/verify_numbers.py` does check.
+
+**Note the consequence for a stricter filter.** The deficit below was measured at
+MAPQ 20. A pipeline filtering at MAPQ 40 discards strictly more of the repeat, so its
+ceiling is at or below the one reported here.
+
 ### 1.3 What it costs a breadth-based caller, measured
 
 If both copies were lost entirely, breadth over the gene intervals would be

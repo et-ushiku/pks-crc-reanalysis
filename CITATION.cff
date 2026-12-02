@@ -53,7 +53,7 @@ abstract: >-
   reference that gives island-free samples a four-figure read count - together
   with a record of 19 claims this project published and then had to withdraw
   (CORRECTIONS.md) and a per-claim evidence ledger grading what each claim's
-  measurement actually excludes (CLAIMS.md). 284 numbers in the prose are
+  measurement actually excludes (CLAIMS.md). 289 numbers in the prose are
   recomputed from the shipped data by a script that exits non-zero on any
   disagreement. This is not a diagnostic test and must not be used for
   clinical decisions.

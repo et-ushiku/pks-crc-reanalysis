@@ -8,3 +8,4 @@
 *.depth.tsv
 __pycache__/
 *.pyc
+NOTE.html

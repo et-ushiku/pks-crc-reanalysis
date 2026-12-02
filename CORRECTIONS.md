@@ -1000,7 +1000,7 @@ is correct and does not support the claim built on it - found two more:
   too strong.
 
 So the count is eight, and **the fix for the first six did not prevent the seventh and
-eighth.** `verify_numbers.py` grew from 84 checks to 284 over those corrections and
+eighth.** `verify_numbers.py` grew from 84 checks to 289 over those corrections and
 could not have caught either, because in both cases the data and the prose agreed
 perfectly - what disagreed was the prose and what the measurement was capable of
 showing. That is not a thing a number can check.
@@ -1119,7 +1119,7 @@ the numbers in the prose from the shipped data**, so a figure went stale wheneve
 table was regenerated, and a figure computed from an input we do not ship could not be
 caught at all. Items 13, 15, 16 and the five above are all that single gap.
 
-`code/verify_numbers.py` now recomputes **284 of the numbers in these documents
+`code/verify_numbers.py` now recomputes **289 of the numbers in these documents
 directly from `data/` and checks each one** (84 when it was written; the later
 corrections added the rest), with the claimed value written beside the
 computation and a non-zero exit if any disagrees. It runs with no network and no

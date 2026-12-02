@@ -197,7 +197,7 @@ python3 code/verify_repeat.py    # AM229678.1 から重複を測り直す（要�
 | [METHODS.md](METHODS.md) | 手順、参照配列、事前に決めた閾値、間引きの式の導出 |
 | [PITFALLS.md](PITFALLS.md) | 上の 4 つの測定値、それぞれ何が既に報告されていたか、実際の論文での実例 |
 | [CORRECTIONS.md](CORRECTIONS.md) | **自分が書いて後から撤回した主張の全部とその理由** |
-| [NOTE.md](NOTE.md) | **再利用価値のある 2 点だけを短い方法ノートにしたもの**（英語）。この研究の読者ではなく、**便から *pks* を検出する人**に向けて書いてある。PITFALLS の 1 番と 2 番のみ、推奨事項が先頭 |
+| [NOTE.md](NOTE.md) | **再利用価値のある 2 点だけを短い方法ノートにしたもの**（英語）。この研究の読者ではなく、**便から *pks* を検出する人**に向けて書いてある。PITFALLS の 1 番と 2 番のみ、推奨事項が先頭。`python3 code/make_note_html.py` で印刷用の 1 ファイルになる |
 | [CLAIMS.md](CLAIMS.md) | **主張ごとに、何が支えていて、その測定が何を排除するか。** A〜D の等級つき。真ん中の欄が「どの代案を排除するか」なのは、訂正のうち 4 件が「数字は正しいが何も排除していない」型だったから |
 | `CITATION.cff`, `.zenodo.json` | 引用のための情報。前者は GitHub が「Cite this repository」ボタンとして描き、後者は Zenodo で DOI を取るときに読まれる |
 | `data/depth_hist.tsv` | 検体ごと・遺伝子ごとの深さの度数分布 — **再現用の本体** |
@@ -205,7 +205,7 @@ python3 code/verify_repeat.py    # AM229678.1 から重複を測り直す（要�
 | `data/missing_split.tsv` | 覆われなかった塩基を、重複の内と外に分けたもの |
 | `data/clb_genes.bed` | AM229678.1 上の 18 遺伝子の区間 |
 | `code/analyse.py` | `data/` だけから主結果を再現する |
-| `code/verify_numbers.py` | 文書に書いた数字 284 件を `data/` から計算し直し、1 件でも合わなければ異常終了する |
+| `code/verify_numbers.py` | 文書に書いた数字 289 件を `data/` から計算し直し、1 件でも合わなければ異常終了する |
 | `code/verify_claims_ledger.py` | CLAIMS.md の機械で見られるところを確かめる。どの行も「何を排除するか」が埋まっているか、等級が A〜D か、引いたファイルと訂正項目が実在するか。**正直かどうかは確かめられない** |
 | `code/verify_marker_scaling.py` | 量の列が置いている唯一の仮定（目印の長さに比例する）を、長さを使わない別の索引で測って検証する |
 | `data/kleborate/island_tiling.tsv` | 島が載った contig を島の参照の上に並べ、継ぎ目の重なりを出したもの |
