@@ -57,9 +57,11 @@ reach Nooij et al.'s Supplementary Figure 1, the one claim in this repository th
 cannot be rechecked from anything shipped with it (PITFALLS.md item 11 records the
 five routes that refused).
 
-**If you read one file, read [PITFALLS.md](PITFALLS.md).** The null result is not the
-contribution; the four failure modes are, and item 19 is the record of what happened
-when we audited that file last instead of first.
+**If you read one file, read [NOTE.md](NOTE.md)** - a short methods note on the two
+properties of the reference that matter to anyone else, with the recommendations first.
+[PITFALLS.md](PITFALLS.md) is the longer version and has two further items. The null
+result is not the contribution; the failure modes are, and CORRECTIONS.md item 19 is
+the record of what happened when we audited that file last instead of first.
 
 ---
 
@@ -141,7 +143,7 @@ backwards twice. What is left is a set of measurements:
    confined to those two genes - breadth 0.8065 for *clbK*, 0.8450 for *clbJ*, against
    0.9982 for the other 16. The repeat was published by Auvray et al. 2021 as
    "1480 bp", which we cannot reproduce at any identity threshold.
-2. **The 55,140 bp reference contains 5,685 bp that is not *clb* gene sequence**, so
+2. **The 55,140 bp reference contains 5,709 bp that is not *clb* gene sequence**, so
    island-negative samples still accumulate reads on it. Across the **106** samples
    with breadth below 0.1 and at least 50 reads mapped, the median is **258 reads**
    (maximum 10,548) at a median breadth of 0.0018.
@@ -201,6 +203,7 @@ different seeds at the same depth, and **all five calls agree**. See
 | [METHODS.md](METHODS.md) | Pipeline, reference, pre-specified thresholds, rarefaction derivation |
 | [PITFALLS.md](PITFALLS.md) | The four measurements above, what was already published about each, and a worked example in a published study |
 | [CORRECTIONS.md](CORRECTIONS.md) | Every claim we made and later had to withdraw, and why |
+| [NOTE.md](NOTE.md) | **A short methods note on the two properties of the reference that have reuse value**, written for people detecting *pks* from stool metagenomes rather than for readers of this project. Items 1 and 2 of PITFALLS.md only, with the recommendations first |
 | [CLAIMS.md](CLAIMS.md) | **What each claim rests on, and what that evidence rules out.** One row per load-bearing claim, graded A-D. The middle column is "what alternative does this exclude", because four of the corrections were a correct number that excluded nothing |
 | `CITATION.cff`, `.zenodo.json` | Citation metadata. GitHub renders the first as a "Cite this repository" button; the second is read by Zenodo if a release is archived there for a DOI |
 | `data/depth_hist.tsv` | Per-sample, per-gene depth histograms - **the reproducible dataset** |
@@ -208,7 +211,7 @@ different seeds at the same depth, and **all five calls agree**. See
 | `data/missing_split.tsv` | Uncovered bases split inside/outside the duplication |
 | `data/clb_genes.bed` | The 18 gene intervals on AM229678.1 |
 | `code/analyse.py` | Reproduces the primary result from `data/` alone |
-| `code/verify_numbers.py` | Recomputes 275 of the numbers written in these documents from `data/` and exits non-zero if any disagrees |
+| `code/verify_numbers.py` | Recomputes 284 of the numbers written in these documents from `data/` and exits non-zero if any disagrees |
 | `code/verify_claims_ledger.py` | Checks the mechanical parts of CLAIMS.md: that every row's "what it excludes" column is filled, every grade is A-D, and every cited file and CORRECTIONS item exists. It cannot check whether a row is honest |
 | `code/verify_marker_scaling.py` | Measures the one assumption behind the abundance columns against an independent index that does not use marker length |
 | `data/kleborate/island_tiling.tsv` | The island contigs laid out on the island reference, with the overlap at each junction |

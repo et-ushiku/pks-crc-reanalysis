@@ -29,7 +29,8 @@ are reported as reference only, never as the primary analysis.
   **49,431 distinct bases**. Breadth here is divided by 49,455 while its numerator
   counts each base once; the discrepancy is at most 0.000952 of breadth and changes no
   call (CORRECTIONS.md item 18, checked in `code/verify_numbers.py` section 14). The
-  remaining 5,685 bp is intergenic/backbone and is excluded from breadth.
+  remaining **5,709 bp** is intergenic/backbone and is excluded from breadth (5,685
+  is what the interval sum leaves, and is 24 bp out for the same reason).
 - Aligner: `bowtie2 --very-sensitive --no-unal`, single-end (both mates supplied
   independently as `-U`, so counts are reads, not fragments).
 - Depth: `samtools depth -a -Q 20`.

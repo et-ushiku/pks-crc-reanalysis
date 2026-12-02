@@ -1,5 +1,11 @@
 # Four ways *pks* detection from stool metagenomes goes wrong
 
+> **If you came here from outside this project, [NOTE.md](NOTE.md) is probably what you
+> want**: a short methods note covering items 1 and 2 - the two that are properties of
+> the reference everyone maps to, and so apply to any study - with the recommendations
+> first. This file is the longer version and adds items 3 and 4, which are about our
+> own measurements.
+
 Each item below is followed by the data in this repository that shows it, so you can
 check the claim rather than take it.
 
@@ -184,8 +190,10 @@ Reproduce: `data/missing_split.tsv`, columns `missing_in_duplication` and
 ## 2. Raw read counts against the island are not a measure of island abundance
 
 The AM229678.1 reference is **55,140 bp**, but the 18 *clb* genes cover only
-**49,455 bp**. The remaining **5,685 bp** is intergenic sequence and flanking
-backbone, which is *not* island-specific.
+**49,431 bp** - 89.7% of it. The remaining **5,709 bp** is intergenic sequence and
+flanking backbone, which is *not* island-specific. (This said "49,455 bp" and
+"5,685 bp" until 2026-12-02; those are the interval sum and its remainder, and the
+note below is why they are 24 bp out.)
 
 > **A smaller trap inside that number, which we fell into.** 49,455 is the sum of the
 > 18 interval lengths in the BED file, and four adjacent gene pairs overlap - *clbQ*/
@@ -201,7 +209,7 @@ backbone, which is *not* island-specific.
 > it with `bedtools merge`, or by merging the intervals yourself, before using the sum
 > as a denominator.**
 
-Reads from ordinary, island-free *E. coli* land on that 5,685 bp. Among the **106
+Reads from ordinary, island-free *E. coli* land on that 5,709 bp. Among the **106
 samples** that were island-negative (breadth < 0.1) yet still had at least 50 reads
 mapped to the reference:
 
@@ -234,7 +242,7 @@ detected individually, rather than by counting reads over the cluster.
 **The pitfall is therefore not that this is unknown. It is that *pks* metagenomics
 papers still report island abundance as reads or RPKM over the cluster**, which
 inherits exactly the background measured above. What this repository adds is the size
-of that background for this reference: 5,685 bp of non-gene sequence, and a median of
+of that background for this reference: 5,709 bp of non-gene sequence, and a median of
 258 reads - up to 10,548 - landing on it in samples that have no island.
 
 ### Consequences
@@ -596,7 +604,7 @@ Against the four items:
 | | |
 |---|---|
 | Item 1, the duplication | Not mentioned, and **mostly does not hurt them** - see the correction below. No MAPQ filter appears anywhere, so the repeat's reads are kept rather than discarded. |
-| Item 2, read counts | **This is the pitfall exactly.** Abundance is RPKM over the cluster. The 5,685 bp of AM229678 that is not *clb* gene sequence is excluded by using per-gene coding sequences, which is better than counting over the whole cluster - but the presence call is one gene's worth of reads, with no breadth and no minimum depth. |
+| Item 2, read counts | **This is the pitfall exactly.** Abundance is RPKM over the cluster. The 5,709 bp of AM229678 that is not *clb* gene sequence is excluded by using per-gene coding sequences, which is better than counting over the whole cluster - but the presence call is one gene's worth of reads, with no breadth and no minimum depth. |
 | Item 3, density ratios | Not applicable; they do not compute one. |
 | Item 4, depth | RPKM normalises *abundance* by library size, but the **presence call does not**. "At least one *pks* gene" is maximally depth-sensitive: a deeper sample is more likely to be called positive for a reason that has nothing to do with carriage. The paper does not report whether sequencing depth differed between its case and control groups. |
 

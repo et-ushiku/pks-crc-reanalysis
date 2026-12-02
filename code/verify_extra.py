@@ -773,7 +773,7 @@ def asm282():
     print("12. cancer_ERR1018282, assembled: it does not settle item 8")
     print("=" * 70)
     print("   The reference is 55,140 bp of which the 18 clb genes are 49,431.")
-    print("   A contig can hit the other 5,685 bp - the non-island flanking")
+    print("   A contig can hit the other 5,709 bp - the non-island flanking")
     print("   sequence - without carrying any island at all (PITFALLS item 2).")
     print("   So every hit is split into gene bases and non-gene bases BEFORE")
     print("   the species column is looked at. Two of the four contigs that")

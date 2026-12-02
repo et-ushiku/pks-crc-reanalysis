@@ -138,7 +138,8 @@ print()
 print("1. 参照配列と遺伝子の長さ  METHODS.md / PITFALLS.md 2 番 / README.md")
 chk("clb 18 遺伝子の合計 49,455 bp", 49455, GENE_BP)
 chk("遺伝子は 18 個", 18, len(glen))
-chk("遺伝子ではない 5,685 bp", 5685, REF_BP - GENE_BP)
+# GENE_BP は区間の和なので、ここで出るのは 5,685。実塩基での 5,709 は 18 節
+chk("区間の和を引いた残り 5,685 bp", 5685, REF_BP - GENE_BP)
 chk("clbK は 6,465 bp", 6465, glen["clbK"])
 chk("clbJ は 6,501 bp", 6501, glen["clbJ"])
 chk("両方失ったときの覆い 0.9480", 0.9480, (GENE_BP - DUP_BP) / float(GENE_BP), 5e-5)
@@ -656,6 +657,48 @@ for _g, _bp, _frac in (("clbK", 1251, 0.193), ("clbJ", 1007, 0.155)):
 chk("clbK と clbJ で落ち方が違う（対称ではない）", True,
     abs(1251 - 1007) > 200)
 chk("担体を調べたのは 23 件、Klebsiella は 3 件 = 13%", 0.13, 3 / 23.0, 0.005)
+# 参照のうち遺伝子でない分。区間の和から引くと 5,685 で 24 bp 多い（18 番）
+_merged = []
+for _a, _b in sorted((int(q[1]), int(q[2])) for q in
+                     (l.split() for l in io.open(
+                         os.path.join(DATA, "clb_genes.bed"), encoding="utf-8"))):
+    if _merged and _a <= _merged[-1][1]:
+        _merged[-1][1] = max(_merged[-1][1], _b)
+    else:
+        _merged.append([_a, _b])
+_gene = sum(_b - _a for _a, _b in _merged)
+chk("参照は 55,140 bp", 55140, REF_BP)
+chk("遺伝子でないのは 5,709 bp", 5709, REF_BP - _gene)
+chk("区間の和から引くと 5,685 で 24 bp 多い", 5685, REF_BP - 49455)
+chk("遺伝子は参照の 89.7%", 0.897, _gene / float(REF_BP), 0.0006)
+# 5,685 は 3 回文書に紛れ込み直した（item 18 の伝播漏れ）。見張る。
+# 残っていてよいのは「昔 5,685 と書いていた」と説明している 3 か所だけ
+_OKFILES = {"METHODS.md", "NOTE.md", "PITFALLS.md",
+            "verify_numbers.py", "verify_claims.py"}
+_has = set()
+for _root, _dirs, _files in os.walk(os.path.dirname(HERE)):
+    _dirs[:] = [d for d in _dirs if d not in (".git", "__pycache__")]
+    for _fn in _files:
+        if not _fn.endswith((".md", ".cff", ".json", ".py", ".sh")):
+            continue
+        _fp = os.path.join(_root, _fn)
+        try:
+            if "5,685" in io.open(_fp, encoding="utf-8").read():
+                _has.add(_fn)
+        except (UnicodeDecodeError, OSError):
+            pass
+chk("5,685 が残っているのは説明している 3 ファイルだけ", _OKFILES, _has)
+# 陰性検体に乗る背景。中央値は 106 件の偶数なので 2 値の平均
+_neg = [r for r in load("per_sample.tsv")
+        if float(r["island_breadth"]) < 0.1 and int(r["island_reads"]) >= 50]
+chk("陰性かつ 50 本以上は 106 件", 106, len(_neg))
+_nr = sorted(int(r["island_reads"]) for r in _neg)
+chk("その読み取りの中央値 258", 258.0,
+    (_nr[len(_nr) // 2 - 1] + _nr[len(_nr) // 2]) / 2.0, 0.01)
+chk("最大 10,548 本", 10548, _nr[-1])
+_nb = sorted(float(r["island_breadth"]) for r in _neg)
+chk("その覆いの中央値 0.0018", 0.0018,
+    (_nb[len(_nb) // 2 - 1] + _nb[len(_nb) // 2]) / 2.0, 5e-5)
 
 print("\n17. この人数で見つけられた最小の差  RESULTS.md / CLAIMS.md 行 1")
 _pw = io.open(os.path.join(DATA, "power_curve.tsv"), encoding="utf-8").read()
@@ -696,7 +739,9 @@ chk("OR 2.0 で見逃す確率は 3 回に 2 回に近い", True,
 DOCCOUNT = (("../README.md", r"Recomputes (\d+) of the numbers"),
             ("../README.ja.md", r"文書に書いた数字 (\d+) 件"),
             ("README.md", r"Recomputes (\d+) of the numbers"),
-            ("../CORRECTIONS.md", r"recomputes \*\*(\d+) of the numbers"))
+            ("../CORRECTIONS.md", r"recomputes \*\*(\d+) of the numbers"),
+            ("../CITATION.cff", r"(\d+) numbers in the prose"),
+            ("../.zenodo.json", r"(\d+) numbers written in the prose"))
 for _f, _pat in DOCCOUNT:
     _p = os.path.join(HERE, _f)
     if not os.path.exists(_p):

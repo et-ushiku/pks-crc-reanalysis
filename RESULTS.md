@@ -264,7 +264,7 @@ all**.
 
 **We then assembled `cancer_ERR1018282`, and the assembly does not settle it either.**
 Eight contigs hit the island reference; **four carry no *clb* gene base**, their hits
-falling entirely in the reference's 5,685 bp of non-island flanking sequence - and two
+falling entirely in the reference's 5,709 bp of non-island flanking sequence - and two
 of those four are the large *Klebsiella* chromosome contigs (185,848 bp at 91% Kp and
 39,109 bp at 98%). The four contigs that do carry genes are 1,278-2,056 bp at
 multiplicity 3-5, with no chromosome attached, covering 14.5% of the gene bases. There
