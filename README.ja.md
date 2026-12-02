@@ -197,7 +197,7 @@ python3 code/verify_repeat.py    # AM229678.1 から重複を測り直す（要�
 | [METHODS.md](METHODS.md) | 手順、参照配列、事前に決めた閾値、間引きの式の導出 |
 | [PITFALLS.md](PITFALLS.md) | 上の 4 つの測定値、それぞれ何が既に報告されていたか、実際の論文での実例 |
 | [CORRECTIONS.md](CORRECTIONS.md) | **自分が書いて後から撤回した主張の全部とその理由** |
-| [NOTE.md](NOTE.md) | **再利用価値のある 2 点だけを短い方法ノートにしたもの**（英語）。この研究の読者ではなく、**便から *pks* を検出する人**に向けて書いてある。PITFALLS の 1 番と 2 番のみ、推奨事項が先頭。`python3 code/make_note_html.py` で印刷用の 1 ファイルになる |
+| [NOTE.md](NOTE.md) &nbsp;[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760795.svg)](https://doi.org/10.5281/zenodo.24760795) | **再利用価値のある 2 点だけを短い方法ノートにしたもの**（英語）。この研究の読者ではなく、**便から *pks* を検出する人**に向けて書いてある。PITFALLS の 1 番と 2 番のみ、推奨事項が先頭。`python3 code/make_note_html.py` で印刷用の 1 ファイルになる |
 | [CLAIMS.md](CLAIMS.md) | **主張ごとに、何が支えていて、その測定が何を排除するか。** A〜D の等級つき。真ん中の欄が「どの代案を排除するか」なのは、訂正のうち 4 件が「数字は正しいが何も排除していない」型だったから |
 | `CITATION.cff`, `.zenodo.json` | 引用のための情報。前者は GitHub が「Cite this repository」ボタンとして描き、後者は Zenodo で DOI を取るときに読まれる |
 | `data/depth_hist.tsv` | 検体ごと・遺伝子ごとの深さの度数分布 — **再現用の本体** |

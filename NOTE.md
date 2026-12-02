@@ -295,8 +295,11 @@ All figures in this note are recomputed from the shipped tables by
 `code/verify_numbers.py`, which exits non-zero if any number in the prose disagrees with
 the data. No sequencing reads are redistributed; all inputs are public accessions.
 
+- **This note, citable on its own**: https://doi.org/10.5281/zenodo.24760795
+  (all versions; this version is 10.5281/zenodo.24760796)
 - Repository: https://github.com/et-ushiku/pks-crc-reanalysis (v1.0.0)
-- Archived: https://doi.org/10.5281/zenodo.24759878 (all versions; v1.0.0 is
+- The reanalysis this note is part of:
+  https://doi.org/10.5281/zenodo.24759878 (all versions; v1.0.0 is
   10.5281/zenodo.24759879)
 - Reference composition and the repeat: `code/verify_repeat.py`, `data/clb_genes.bed`
 - Breadth and per-gene coverage: `data/depth_hist.tsv`, `data/missing_split.tsv`
