@@ -1,9 +1,16 @@
 cff-version: 1.2.0
 title: "pks island (colibactin) carriage and colorectal cancer: a reanalysis of 397 public stool metagenomes"
 message: "If you use this work, please cite it. The reusable part is PITFALLS.md, not the null primary result."
-type: dataset
+type: software
 # The repository is published under a handle rather than a personal name, by
 # the author's choice. Please cite the handle.
+#
+# type: software, matching .zenodo.json. The object is a repository snapshot
+# containing runnable code, derived data tables and documentation; Zenodo's
+# software type is also what routes the deposit to Software Heritage. Note
+# that if both this file and .zenodo.json are present, Zenodo uses ONLY
+# .zenodo.json for GitHub release archiving and ignores this file - this one
+# is what GitHub reads for its "Cite this repository" button.
 authors:
   - name: "et-ushiku"
     alias: "et-ushiku"
